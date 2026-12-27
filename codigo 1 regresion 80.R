@@ -37,8 +37,8 @@ cat("Observaciones en prueba:       ", nrow(test), "\n")
 ##---------- Grafica exploracion (train)
 x11()
 plot(train[, 3], train[, 1],
-     xlab = 'Height',
-     ylab = 'Weight')
+     xlab = 'Altura (cm)',
+     ylab = 'Peso (g)')
 
 ##---------- Modelo de regresion (entrenado con 80%)
 regresion <- lm(Weight ~ Height, data = train)
@@ -61,8 +61,8 @@ cat("MAE:", mae1, "\n\n")
 ##---------- Grafica con recta ajustada (train)
 x11()
 plot(train[, 3], train[, 1],
-     xlab = 'Height',
-     ylab = 'Weight')
+     xlab = 'Altura (cm)',
+     ylab = 'Peso (g)')
 abline(regresion, col = "red")
 
 ##---------- Diagnosticos del modelo

@@ -36,8 +36,8 @@ cat("Observaciones en prueba:       ", nrow(test), "\n")
 ##---------- Grafica exploracion (train)
 x11()
 plot(train[, 3], train[, 1],
-     xlab = 'weight',
-     ylab = 'height')
+     xlab = 'Altura (cm)',
+     ylab = 'Peso (g)')
 
 ##---------- Modelo de regresion (entrenado con 70%)
 regresion <- lm(Weight ~ Height, data = train)
@@ -53,14 +53,14 @@ rmse1 <- sqrt(mean((test$Weight - predicciones)^2))
 mae1 <- mean(abs(test$Weight - predicciones))
 r2_1 <- cor(test$Weight, predicciones)^2
 
-cat("Modelo 3 (80/20)\n")
+cat("Modelo 2 (70/30)\n")
 cat("R2:", r2_1, "\n")
 cat("RMSE:", rmse1, "\n")
 cat("MAE:", mae1, "\n\n")
 
 ##---------- Grafica con recta ajustada (train)
 x11()
-plot(train[, 3], train[, 1], xlab = 'historia', ylab = 'matematicas')
+plot(train[, 3], train[, 1], xlab = 'Altura (cm)', ylab = 'Peso (g)')
 abline(regresion, col = "red")
 
 x11()

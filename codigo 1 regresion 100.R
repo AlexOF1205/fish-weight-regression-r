@@ -29,9 +29,9 @@ pairs(df)
 
 ##---------- grafica si es una regresion simple
 x11()
-plot(df[,1], df[,3], #x y y
-     xlab='weight',
-     ylab='height')
+plot(df[,3], df[,1], #x = altura, y = peso
+     xlab='Altura (cm)',
+     ylab='Peso (g)')
 
 ##---------- el modelo de regresion
 
@@ -68,7 +68,7 @@ cat("MAE:", mae1, "\n\n")
 
 ##---------- grafica si es una regresion simple
 x11()
-plot(df[,3], df[,1], xlab='weight', ylab='height')
+plot(df[,3], df[,1], xlab='Altura (cm)', ylab='Peso (g)')
 abline(regresion,col="red")
 
 x11()
@@ -76,7 +76,7 @@ par(mfrow = c(2, 2))
 plot(regresion)
 
 #Supuestos de los errores
-#1 Los errores deben ser aleatorios con media M y varianza 0
+#1 Los errores deben ser aleatorios con media 0 y varianza constante
 #2 Normalidad en los errores
 #3 Homogeneidad de Varianzas
 #4 La distancia de cook
