@@ -1,35 +1,35 @@
-# Predicción del peso de peces con regresión lineal en R
+# Fish Weight Prediction with Linear Regression in R
 
-¿Cuánto mejora la predicción del peso de un pez si se usan su longitud y ancho, además de su altura? Este proyecto compara ambos modelos con un conjunto de 159 peces de 7 especies.
+How much does the prediction of a fish's weight improve when its length and width are used in addition to its height? This project compares both models on a dataset of 159 fish from 7 species.
 
-## Resultados
+## Results
 
-Validación cruzada de 10 grupos, con 158 peces:
+10-fold cross-validation with 158 fish:
 
-| Modelo | Variables | R² | RMSE (g) | MAE (g) |
+| Model | Variables | R² | RMSE (g) | MAE (g) |
 |---|---|---|---|---|
-| Simple | Altura | 0.52 | 248.0 | 166.6 |
-| Múltiple | Longitud, altura y ancho | **0.87** | **129.4** | **98.5** |
+| Simple | Height | 0.52 | 248.0 | 166.6 |
+| Multiple | Length, height and width | **0.87** | **129.4** | **98.5** |
 
-El modelo múltiple reduce el error (RMSE) cerca de 48 %. La ventaja se mantiene con particiones 70/30 y 80/20.
+The multiple model reduces the error (RMSE) by about 48%. The advantage holds with 70/30 and 80/20 splits.
 
-![Peso real y predicho](real_vs_predicho.png)
+![Actual and predicted weight](real_vs_predicho.png)
 
-## Limitaciones
+## Limitations
 
-- El modelo múltiple predice pesos negativos para 19 peces, todos de 55 g o menos: la relación entre tamaño y peso no es lineal.
-- Los errores no cumplen normalidad (Shapiro-Wilk) ni varianza constante (Breusch-Pagan).
-- Se excluyó un pez con peso 0, por ser un error de captura.
+- The multiple model predicts negative weights for 19 fish, all weighing 55 g or less: the relationship between size and weight is not linear.
+- The residuals do not meet the assumptions of normality (Shapiro-Wilk) or constant variance (Breusch-Pagan).
+- One fish with a recorded weight of 0 was excluded as a data entry error.
 
-El siguiente paso es probar una transformación logarítmica.
+The next step is to try a logarithmic transformation.
 
-## Archivos
+## Files
 
-- `comparacion_modelos.R`: compara los dos modelos y genera la gráfica.
-- `codigo 1 regresion 100.R`, `70.R` y `80.R`: análisis del modelo simple con todos los datos y con particiones 70/30 y 80/20. Incluyen las pruebas de supuestos.
-- `Fish.xlsx`: datos.
+- `comparacion_modelos.R`: compares both models and generates the plot.
+- `codigo 1 regresion 100.R`, `codigo 1 regresion 70.R` and `codigo 1 regresion 80.R`: analysis of the simple model with all the data and with 70/30 and 80/20 splits, including tests of the model assumptions.
+- `Fish.xlsx`: data.
 
-## Cómo ejecutarlo
+## Usage
 
 ```r
 install.packages(c("readxl", "lmtest"))
@@ -39,4 +39,4 @@ install.packages(c("readxl", "lmtest"))
 Rscript comparacion_modelos.R
 ```
 
-Los otros scripts también usan `psych`, `ggplot2`, `GGally`, `faraway` y `tseries`, y piden elegir `Fish.xlsx` al abrirse.
+The other scripts also use `psych`, `ggplot2`, `GGally`, `faraway` and `tseries`, and ask you to select `Fish.xlsx` when they start.
